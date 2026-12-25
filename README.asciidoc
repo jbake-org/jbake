@@ -56,9 +56,8 @@ Talk to other users of JBake on the forum:
 
 == Docker Image
 
-The image uses the official https://hub.docker.com/r/adoptopenjdk/openjdk11/[adoptopenjdk/openjdk11:alpine] image
-for building a distribution of JBake and
-https://hub.docker.com/r/adoptopenjdk/openjdk11/[adoptopenjdk/openjdk11:alpine-jre] for runtime.
+The image builds JBake with Gradle 9.9.4 on Java 21 using the official https://hub.docker.com/_/gradle[gradle:9.9.4-jdk21] image
+and uses https://hub.docker.com/_/eclipse-temurin[eclipse-temurin:11-jre-alpine] for runtime.
 
 === Build
 
@@ -96,7 +95,8 @@ NOTE: Docker image timezone is _UTC_. This may affect the date and time expected
 
 == Build System
 
-The project uses http://gradle.org[Gradle] 4.9+ as the build system.
+The project uses http://gradle.org[Gradle] 9.9.4 through the Gradle wrapper as the build system.
+Building JBake requires Java 17 or later (the produced artifacts still target Java 8).
 To build the JBake distribution ZIP file execute the following command from the root of the repo:
 
 ----

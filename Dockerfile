@@ -1,4 +1,4 @@
-FROM gradle:6.8-jdk11 as builder
+FROM gradle:9.9.4-jdk21 as builder
 
 LABEL maintainer="https://jbake.org/community/team.html"
 

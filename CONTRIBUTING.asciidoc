@@ -96,5 +96,7 @@ review the JBake documentation and make...
 
 === Supported Java Versions
 
-At present JBake supports Java 8 and above so any contributions shouldn't use Java 9+ syntax, please see
+At present JBake supports Java 8 and above at runtime so any contributions shouldn't use Java 9+ syntax, please see
 the {uri-issues}[roadmap] for when support for later Java versions is planned.
+
+Building the project requires Java 17 or later, as the build uses Gradle 9.
