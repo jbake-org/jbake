@@ -1,7 +1,9 @@
-mainClassName = "org.jbake.launcher.Main"
-applicationName = "jbake"
+application {
+    mainClass = "org.jbake.launcher.Main"
+    applicationName = "jbake"
+}
 
-def examplesBase = "$project.buildDir/examples"
+def examplesBase = project.layout.buildDirectory.dir("examples").get().asFile.absolutePath
 
 def exampleRepositories = [
     "example_project_freemarker": "https://github.com/jbake-org/jbake-example-project-freemarker.git",
@@ -14,7 +16,7 @@ def exampleRepositories = [
 //create clone and Zip Task for each repository
 exampleRepositories.each { name, repository ->
 
-    task "clone_${name}Repository"() {
+    tasks.register("clone_${name}Repository") {
         group = "distribution"
         description "Clone jbake ${name} example project repository"
 
@@ -27,7 +29,7 @@ exampleRepositories.each { name, repository ->
         }
     }
 
-    task "${name}Zip"(type: Zip) {
+    tasks.register("${name}Zip", Zip) {
         group "distribution"
         description "Zip $name repository"
 

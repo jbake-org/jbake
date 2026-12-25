@@ -13,11 +13,12 @@ on:
 
 jobs:
     build:
-        name: Build
+        name: Build (${{ matrix.os }}, Java ${{ matrix.java }})
         strategy:
             fail-fast: false
             matrix:
                 os: [ ubuntu-latest, macos-latest, windows-latest ]
+                java: [ 17, 21, 25 ]
         runs-on: ${{ matrix.os }}
 
         steps:
@@ -26,7 +27,7 @@ jobs:
             - name: Set up Java
               uses: actions/setup-java@v5
               with:
-                  java-version: 11
+                  java-version: ${{ matrix.java }}
                   distribution: 'temurin'
 
             - name: Setup Gradle
@@ -44,7 +45,7 @@ jobs:
               uses: actions/upload-artifact@v4
               if: failure()
               with:
-                  name: reports-${{ runner.os }}
+                  name: reports-${{ runner.os }}-java-${{ matrix.java }}
                   path: |
                       jbake-core/build
                       jbake-dist/build
