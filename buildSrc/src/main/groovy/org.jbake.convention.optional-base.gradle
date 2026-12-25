@@ -1,0 +1,27 @@
+plugins {
+    id 'maven-publish'
+}
+
+def optionalDeps = []
+project.ext.optionalDeps = optionalDeps
+project.ext.optional = { dep -> optionalDeps << dep }
+
+publishing {
+    publications.withType(MavenPublication).configureEach {
+        pom.withXml {
+            def dependenciesNode = asNode().get('dependencies')
+            if (dependenciesNode) {
+                dependenciesNode.first().children().each { depNode ->
+                    def group = depNode.groupId.text()
+                    def name = depNode.artifactId.text()
+                    boolean isOptional = optionalDeps.any { dep ->
+                        dep.group == group && dep.name == name
+                    }
+                    if (isOptional && !depNode.optional) {
+                        depNode.appendNode('optional', 'true')
+                    }
+                }
+            }
+        }
+    }
+}

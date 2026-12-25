@@ -15,6 +15,8 @@ This is just a little collection of the common tasks you need to know to develop
 To execute the tasks use the {gradle-wrapper}. That way you do not need to install
  gradle for yourself and can be sure you are using the exact version everyone else is using to build JBake.
 
+Building JBake requires Java 17 or later (the produced artifacts still target Java 8). The wrapper uses Gradle 9.9.4.
+
 You can execute the build using one of the following commands from the root of the project:
 
 * `./gradlew <task>` (on Unix-like platforms such as Linux and Mac OS X)
