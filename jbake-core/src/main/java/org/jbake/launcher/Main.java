@@ -59,12 +59,16 @@ public class Main {
         try {
             new Main().run(args);
         } catch (final JBakeException e) {
-            logger.error(e.getMessage());
-            logger.trace(e.getMessage(), e);
-            if (e.getCause() instanceof MissingParameterException) {
-                Main.printUsage();
-            }
+            handleError(e);
             System.exit(e.getExit());
+        }
+    }
+
+    static void handleError(final JBakeException e) {
+        logger.error(e.getMessage());
+        logger.trace(e.getMessage(), e);
+        if (e.getCause() instanceof MissingParameterException) {
+            Main.printUsage();
         }
     }
 
