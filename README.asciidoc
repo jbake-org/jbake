@@ -3,11 +3,13 @@ Jonathan Bullock
 2021-04-13
 :idprefix:
 
-http://jbake.org[JBake] is a Java based open source static site/blog generator for developers.
+https://jbake.org[JBake] is an open-source, Java-based static site and blog generator for developers, bloggers and documentation authors.
+
+It transforms content written in formats such as Markdown and AsciiDoc into static websites by combining the content with templates and assets. This allows users to create and maintain websites without requiring a dynamic server-side application.
 
 image:https://img.shields.io/github/v/release/jbake-org/jbake?label=download&sort=semver["GitHub Release Download", link="https://github.com/jbake-org/jbake/releases/latest"]
-image:https://img.shields.io/maven-central/v/org.jbake/jbake-core.svg["Maven Download", link="http://jbake.org/download.html#maven"]
-image:https://img.shields.io/homebrew/v/jbake.svg["Homebrew Download", link="http://jbake.org/download.html#homebrew"]
+image:https://img.shields.io/maven-central/v/org.jbake/jbake-core.svg["Maven Download", link="https://jbake.org/download.html#maven"]
+image:https://img.shields.io/homebrew/v/jbake.svg["Homebrew Download", link="https://jbake.org/download.html#homebrew"]
 
 image:https://img.shields.io/travis/com/jbake-org/jbake/master.svg["Build Status", link="https://travis-ci.com/github/jbake-org/jbake"]
 image:https://ci.appveyor.com/api/projects/status/2q7hvg03wsjx953b?svg=true["Appveyor Status", link="https://ci.appveyor.com/project/jbake-org/jbake"]
@@ -15,9 +17,69 @@ image:https://img.shields.io/coveralls/jbake-org/jbake/master.svg["Coverage Stat
 
 image:https://badges.gitter.im/jbake-org/jbake.svg["Gitter Chat", link="https://gitter.im/jbake-org/jbake"]
 
+== Quick Start
+
+Create a new JBake project in the current directory:
+
+----
+$ jbake -i
+----
+
+By default, JBake creates the required project structure using Freemarker templates.
+
+Bake the site:
+
+----
+$ jbake -b
+----
+
+The generated site is written to the `output` directory by default.
+
+To bake the site and start the embedded HTTP server with live rebuilding:
+
+----
+$ jbake -b -s
+----
+
+The generated site is available at:
+
+----
+http://localhost:8820
+----
+
+Use `jbake --help` to see all available command-line options.
+
+To specify source and output directories explicitly:
+
+----
+$ jbake <source-directory> <output-directory>
+----
+
+For example:
+
+----
+$ jbake content output
+----
+
+On Windows, use `jbake.bat` instead of `jbake` when running the commands above.
+
+== Features
+
+* Generates static websites and blogs from content, templates, and assets.
+* Supports HTML, Markdown, AsciiDoc, and YAML content.
+* Supports Freemarker, Groovy, Groovy Markup, Thymeleaf, Pebble, and Jade templates.
+* Provides built-in templates for quickly creating a new JBake project.
+* Supports baking content into a configurable output directory.
+* Includes an embedded HTTP server for previewing generated sites.
+* Watches source files and rebuilds the site while the embedded server is running.
+* Provides Docker and Maven plugin integrations.
+* Supports custom configuration through `jbake.properties`.
+
 == Documentation
 
-Full documentation is available on http://jbake.org/docs/[jbake.org].
+For detailed information about JBake, including installation, configuration,
+command-line usage, and supported template engines, see the
+https://jbake.org/docs/[official documentation].
 
 == Contributing
 
@@ -96,14 +158,20 @@ NOTE: Docker image timezone is _UTC_. This may affect the date and time expected
 
 == Build System
 
-The project uses http://gradle.org[Gradle] 4.9+ as the build system.
+The project uses the Gradle wrapper with Gradle 7.3.3.
 To build the JBake distribution ZIP file execute the following command from the root of the repo:
 
 ----
 $ ./gradlew distZip
 ----
 
-This will build a ZIP file in the `/build/distributions` folder.
+On Windows, use:
+
+----
+> gradlew.bat distZip
+----
+
+This will build a ZIP file in the `jbake-dist/build/distributions` folder.
 
 For more information see link:BUILD.adoc[Test, Build and Deploy]
 
@@ -124,7 +192,7 @@ Settings -> Plugins -> CheckStyle-IDEA
 
 * Configure
 +
-Settings -> Other Settings -> Checksytle
+Settings -> Other Settings -> Checkstyle
 +
 Add a new _Configuration File_.
 Enter a Description like "jbake Checkstyle" and choose "Use a local Checkstyle file".
